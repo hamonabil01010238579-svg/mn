@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حضانة عبد القادر النموذجية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #8A2BE2; /* بنفسجي */
+            --secondary: #9370DB; /* بنفسجي فاتح */
+            --accent: #BA55D3; /* أوركيد متوسط */
+            --light: #f8f6ff;
+            --dark: #4B0082; /* بنفسجي غامق */
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* شريط التنقل */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-left: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 10px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(138, 43, 226, 0.85), rgba(75, 0, 130, 0.7)), url('https://images.unsplash.com/photo-1516627145497-ae69578f5d88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        /* قسم الميزات */
+        .features {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* قسم حول الحضانة */
+        .about {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* قسم البرامج */
+        .programs {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .program-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover .program-image img {
+            transform: scale(1.1);
+        }
+        
+        .program-info {
+            padding: 20px;
+        }
+        
+        .program-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--dark);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+        
+        /* نافذة تسجيل الطفل */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="n1.png" alt="شعار الحضانة">
+                    <h1>حضانة عبد القادر النموذجية</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن الحضانة</a></li>
+                    <li><a href="#programs">البرامج</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>مرحباً بكم في حضانة عبد القادر النموذجية</h2>
+                <p>مكان آمن وممتع لنمو طفلك وتطوره في بيئة محفزة ومليئة بالمرح والتعلم</p>
+                <button class="cta-button" id="openRegistration">سجل طفلك الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختارنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👶</div>
+                    <h3>رعاية متميزة</h3>
+                    <p>نوفر رعاية شاملة ومهنية للأطفال في بيئة آمنة ومحفزة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>جودة التعليم</h3>
+                    <p>معلمات ذات كوادر عالية ومؤهلات متخصصة في الطفولة المبكرة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>أنشطة إبداعية</h3>
+                    <p>نشاطات فنية وترفيهية متنوعة تنمي مهارات الطفل الإبداعية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حول الحضانة -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">عن حضانتنا</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>بيئة تعليمية محفزة</h3>
+                    <p>تأسست حضانة عبد القادر النموذجية بهدف توفير بيئة تعليمية آمنة ومحفزة للأطفال. نحن نؤمن بأن السنوات الأولى من حياة الطفل هي الأكثر أهمية في تشكيل شخصيته ومستقبله.</p>
+                    <p>نقدم برامج تعليمية متكاملة تراعي الفروق الفردية بين الأطفال، وتنمي مهاراتهم المعرفية والاجتماعية والعاطفية من خلال أنشطة تعليمية ممتعة وهادفة.</p>
+                    <p>فريقنا مؤلف من معلمات مؤهلات وذوات خبرة في مجال الطفولة المبكرة، ملتزمات بتقديم أفضل رعاية وتعليم لأطفالكم.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1530026405186-1f9d0e2e5b1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="صورة عن الحضانة">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم البرامج -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">برامجنا التعليمية</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae69578f5d88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="برنامج الروضة">
+                    </div>
+                    <div class="program-info">
+                        <h3>برنامج الروضة</h3>
+                        <p>برنامج تعليمي متكامل للأطفال من عمر 3 إلى 4 سنوات، يركز على تنمية المهارات الأساسية.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1541692646448-22b40ad44e66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="برنامج التمهيدي">
+                    </div>
+                    <div class="program-info">
+                        <h3>برنامج التمهيدي</h3>
+                        <p>إعداد الأطفال من عمر 4 إلى 5 سنوات للمرحلة الابتدائية من خلال أنشطة تعليمية متقدمة.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1122&q=80" alt="برنامج اللغات">
+                    </div>
+                    <div class="program-info">
+                        <h3>برنامج اللغات</h3>
+                        <p>تعليم متعدد اللغات (العربية، الإنجليزية، الفرنسية) بطريقة تفاعلية وممتعة.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="برنامج الأنشطة">
+                    </div>
+                    <div class="program-info">
+                        <h3>برنامج الأنشطة</h3>
+                        <p>أنشطة فنية ورياضية وترفيهية متنوعة تنمي مواهب الأطفال وقدراتهم الإبداعية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>معلومات الاتصال</h3>
+                    <p><strong>العنوان:</strong> أبوغانم - طريق سد خميس برية لا صيفر</p>
+                    <p><strong>الهاتف:</strong> 01000953629</p>
+                    <p><strong>المدير:</strong> أ. نبيل غانم</p>
+                    <p><strong>ساعات العمل:</strong> من السبت إلى الأربعاء، 7:00 صباحاً - 2:00 مساءً</p>
+                    
+                    <h3 style="margin-top: 30px;">تابعنا على</h3>
+<div class="social-links">
+    <a href="https://www.facebook.com/bdalqadralnmwdhjytlghat?locale=ar_AR" class="social-icon" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+</div>
+                </div>
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن الحضانة</h3>
+                    <p>حضانة عبد القادر النموذجية تقدم تعليماً متميزاً ورعاية شاملة للأطفال في بيئة آمنة ومحفزة.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الحضانة</a></li>
+                        <li><a href="#programs">البرامج</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li>أبوغانم - طريق سد خميس برية لا صيفر</li>
+                        <li>01000953629</li>
+                        <li>المدير: أ. نبيل غانم</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© حضانة عبد القادر النموذجية. جميع الحقوق محفوظة. تم تصميم هذا الموقع بواسطة, دكتور: محمد نبيل</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الطفل -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h2 class="modal-title">تسجيل طفل جديد</h2>
+            <form id="childRegistrationForm">
+                <div class="form-group">
+                    <label for="childName">اسم الطفل</label>
+                    <input type="text" id="childName" required>
+                </div>
+                <div class="form-group">
+                    <label for="childAge">عمر الطفل</label>
+                    <input type="number" id="childAge" min="1" max="6" required>
+                </div>
+                <div class="form-group">
+                    <label for="birthDate">تاريخ الميلاد</label>
+                    <input type="date" id="birthDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentName">اسم ولي الأمر</label>
+                    <input type="text" id="parentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentPhone">رقم هاتف ولي الأمر</label>
+                    <input type="tel" id="parentPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentEmail">البريد الإلكتروني</label>
+                    <input type="email" id="parentEmail">
+                </div>
+                <div class="form-group">
+                    <label for="address">العنوان</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="program">البرنامج المطلوب</label>
+                    <select id="program" required>
+                        <option value="">اختر البرنامج</option>
+                        <option value="روضة">برنامج الروضة</option>
+                        <option value="تمهيدي">برنامج التمهيدي</option>
+                        <option value="لغات">برنامج اللغات</option>
+                        <option value="أنشطة">برنامج الأنشطة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية</label>
+                    <textarea id="notes"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال الطلب عبر واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // التحكم في نافذة تسجيل الطفل
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('registrationModal');
+            const openBtn = document.getElementById('openRegistration');
+            const closeBtn = document.getElementById('closeModal');
+            const form = document.getElementById('childRegistrationForm');
+            
+            // فتح النافذة
+            openBtn.addEventListener('click', function() {
+                modal.style.display = 'block';
+            });
+            
+            // إغلاق النافذة
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // إغلاق النافذة بالنقر خارجها
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // إرسال النموذج عبر واتساب
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // جمع البيانات من النموذج
+                const childName = document.getElementById('childName').value;
+                const childAge = document.getElementById('childAge').value;
+                const birthDate = document.getElementById('birthDate').value;
+                const parentName = document.getElementById('parentName').value;
+                const parentPhone = document.getElementById('parentPhone').value;
+                const parentEmail = document.getElementById('parentEmail').value;
+                const address = document.getElementById('address').value;
+                const program = document.getElementById('program').value;
+                const notes = document.getElementById('notes').value;
+                
+                // إنشاء نص الرسالة
+                const message = `طلب تسجيل جديد في حضانة عبد القادر النموذجية:
+                
+الطفل:
+- الاسم: ${childName}
+- العمر: ${childAge} سنوات
+- تاريخ الميلاد: ${birthDate}
+
+ولي الأمر:
+- الاسم: ${parentName}
+- الهاتف: ${parentPhone}
+- البريد الإلكتروني: ${parentEmail}
+- العنوان: ${address}
+
+البرنامج المطلوب: ${program}
+
+ملاحظات إضافية: ${notes || 'لا توجد'}
+
+شكراً لكم`;
+                
+                // ترميز النص للرابط
+                const encodedMessage = encodeURIComponent(message);
+                
+                // إنشاء رابط واتساب
+                const whatsappURL = `https://wa.me/201000953629?text=${encodedMessage}`;
+                
+                // فتح الرابط في نافذة جديدة
+                window.open(whatsappURL, '_blank');
+                
+                // إغلاق النافذة
+                modal.style.display = 'none';
+                
+                // إظهار رسالة نجاح
+                alert('تم فتح تطبيق واتساب لإرسال بيانات التسجيل. يرجى إرسال الرسالة.');
+                
+                // إعادة تعيين النموذج
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
